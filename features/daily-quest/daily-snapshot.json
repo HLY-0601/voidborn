@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-19T12:58:12Z",
+  "fetched_at": "2026-12-20T09:57:24Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-19",
-      "quest_id": "",
-      "quest_cn": "在蝴蝶原野中冥想"
-    },
-    {
-      "date": "2026-12-19",
-      "quest_id": "",
-      "quest_cn": "向一位玩家鞠躬"
-    },
-    {
-      "date": "2026-12-19",
-      "quest_id": "",
-      "quest_cn": "在云野重温舒展大师的记忆"
-    },
-    {
-      "date": "2026-12-19",
-      "quest_id": "",
-      "quest_cn": "前往云野山洞找到舒适的藏身处"
-    },
     {
       "date": "2026-12-20",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2026-12-20",
       "quest_id": "",
       "quest_cn": "在雨林小溪捕捉四散的光"
+    },
+    {
+      "date": "2026-12-21",
+      "quest_id": "",
+      "quest_cn": "在霞谷重温熊抱雪人的记忆"
+    },
+    {
+      "date": "2026-12-21",
+      "quest_id": "",
+      "quest_cn": "和朋友拥抱"
+    },
+    {
+      "date": "2026-12-21",
+      "quest_id": "",
+      "quest_cn": "在隐士山谷顶上捕捉四散的光"
+    },
+    {
+      "date": "2026-12-21",
+      "quest_id": "",
+      "quest_cn": "在隐士山谷欣赏一下彩虹"
     }
   ]
 }

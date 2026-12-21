@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-20T09:57:24Z",
+  "fetched_at": "2026-12-21T09:32:31Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-20",
-      "quest_id": "",
-      "quest_cn": "和朋友击掌"
-    },
-    {
-      "date": "2026-12-20",
-      "quest_id": "",
-      "quest_cn": "点亮 20 根蜡烛"
-    },
-    {
-      "date": "2026-12-20",
-      "quest_id": "",
-      "quest_cn": "找出沮丧猎人"
-    },
-    {
-      "date": "2026-12-20",
-      "quest_id": "",
-      "quest_cn": "在雨林小溪捕捉四散的光"
-    },
     {
       "date": "2026-12-21",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2026-12-21",
       "quest_id": "",
       "quest_cn": "在隐士山谷欣赏一下彩虹"
+    },
+    {
+      "date": "2026-12-22",
+      "quest_id": "",
+      "quest_cn": "向一位玩家挥手"
+    },
+    {
+      "date": "2026-12-22",
+      "quest_id": "",
+      "quest_cn": "在暮土找到彩虹蜡烛"
+    },
+    {
+      "date": "2026-12-22",
+      "quest_id": "",
+      "quest_cn": "在暮土重温瞌睡木匠的记忆"
+    },
+    {
+      "date": "2026-12-22",
+      "quest_id": "",
+      "quest_cn": "交一个新朋友"
     }
   ]
 }

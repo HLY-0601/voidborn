@@ -1,12 +1,12 @@
 // shop-prices.js — 游戏内商店全表（自动生成，勿手改）
 //
-// 来源：VoidCipher3/skydata 的 data/shop.json（2026-12-09 08:00 UTC 抓取，961 条原始，货币为空的已剔）。
+// 来源：VoidCipher3/skydata 的 data/shop.json（2026-12-20 08:01 UTC 抓取，961 条原始，货币为空的已剔）。
 // 名称：先对站内物品库（features/item/data/items）按 nameEn 全等/去类型词匹配，再对国服语言包
 //       consumable_name_*（placeable 类道具）匹配；其余保留游戏内部英文名整理版，不翻不猜。
 // 字段：n 名称 / z 是否中文 / p 价格 / c 币别族 / cc 上游原始币别代码 / m 每次上限 /
 //       r 刷新(d w m y ?) / e 活动 eventName / k 店铺族 / t 类别 / q 单次数量(>1) /
-//       i 图标（相对 = https://skyinfoweb.pages.dev 前缀；@ 开头 = 站内物品库绝对 URL）。
-export const META = {"source": "skydata/data/shop.json", "fetched": "2026-12-09 08:00 UTC", "raw": 961, "total": 960};
+//       i 图标（相对 = https://skyinfo-image.pages.dev 前缀；@ 开头 = 站内物品库绝对 URL）。
+export const META = {"source": "skydata/data/shop.json", "fetched": "2026-12-20 08:01 UTC", "raw": 961, "total": 960};
 
 export const ROWS = [
 {"n":"Companion Cube","z":0,"p":50,"c":"candle","cc":"candles","m":1,"r":"w","e":"global_pc_launch","k":"spell","t":"inventory_unlock","i":"assets/sky-icons/CharSkyKid_Prop_CompanionCube.png"} ,

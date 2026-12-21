@@ -75,6 +75,8 @@ let cnPacks = null;
 let packsAll = null;
 let packs = [];
 let loadError = false;
+let flipTimer = null;
+let flipDay = null;
 const state = {
   tab: 'now',
   open: new Set(),
@@ -623,6 +625,19 @@ export function mount(cont) {
   container = cont;
   state.tab = 'now';
   loadError = false;
+  // 跨 Sky 日（PT 午夜＝冬令时北京时间 16:00）自动翻「进行中/即将开始」，不用手动刷新。
+  // 60 秒查一次日期签名，变了才重渲染，并保持滚动位置。
+  flipDay = todaySky();
+  if (flipTimer) clearInterval(flipTimer);
+  flipTimer = setInterval(() => {
+    if (!container) return;
+    const day = todaySky();
+    if (day === flipDay) return;
+    flipDay = day;
+    const y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  }, 60000);
 
   if (!tickets) {
     tickets = [];
@@ -654,5 +669,6 @@ export function mount(cont) {
 }
 
 export function unmount() {
+  if (flipTimer) { clearInterval(flipTimer); flipTimer = null; }
   container = null;
 }

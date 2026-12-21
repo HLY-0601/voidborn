@@ -151,4 +151,5 @@ export const ITEMS = [
   { id: 'small_placeable_139', img: 'assets/collab/kizuna-cn-iron-head.png', nameEn: "Kizuna AI China Iron Head", name: '中国キズナアイ　大鉄頭', nameZh: '中国绊爱大头', event: '中国キズナアイコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'small_placeable_140', img: 'assets/sky-icons/CharSkyKid_Prop_MoonlightMural_Moon.png', nameEn: "Moonlight Mural", name: '月光の壁画', nameZh: '月光壁画', event: '月灯りの日々', type: '壁掛け' },
   { id: 'small_placeable_141', img: 'assets/sky-icons/CharSkyKid_Prop_SkyArtBookBlueNE_Closed.png', nameEn: "Sky Art Book (Blue, Closed)", name: 'Sky アートブック（青・閉）', nameZh: 'Sky 画册（蓝色・合起）', event: '' },
+  { id: 'small_placeable_142', img: 'assets/sky-icons/CharSkyKid_Prop_SkyStoryBook01_Closed.png', nameEn: "Sky Pop-up Book STAR Prop", name: 'Sky ポップアップブック', nameZh: 'Sky 立体书', event: 'That Sky Shop', cost: 'premium', dye: false, noReprint: false, type: '装飾' },
 ];

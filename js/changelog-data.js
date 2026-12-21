@@ -12,9 +12,9 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.18.5',
+    version: '2026.12.21.1',
     title: { ja: 'skydata との連携を強化', en: 'Stronger skydata integration' },
-    date: '2026-12-18',
+    date: '2026-12-21',
     items: [
       { type: 'new', ja: '身高ページに光崽档案カードを追加しました。o= リンクを貼るか QR スクリーンショットを上げると、現在の身高・S/H 値・理論上の最高/最矮と 9 部位のコーデをカード表示し、PNG で書き出せます。国際服は端末内で解析します。中国服には外観QRがないため、網易蔵宝閣の商品リンクを貼ると体型・身高・卒業シーズン・無翼を読み取ります（説明データにCORSヘッダーがないため公開プロキシ経由になる場合があります）。', en: 'Added a Skykid archive card to the Height page: paste an o= link or upload the QR screenshot to see current height, S/H values, theoretical tallest/shortest and the 9 outfit slots as a card, exportable as PNG. Parsed on-device for global; the CN server has no outfit QR, so paste a NetEase CBG listing link to read scale/height/graduations/wingless (via public proxies when needed, as the description data sends no CORS headers).', route: 'height' },
       { type: 'fix', ja: '档案カードの MIN/MAX バーの向きを修正し、S/H 値と理論上の最高/最矮を小数 5 桁まで表示するようにしました。書き出し PNG にもバーと時刻を追加しました。', en: 'Fixed the archive card MIN/MAX bar direction, show S/H and theoretical tallest/shortest to 5 decimals, and added the bar and timestamp to the exported PNG.', route: 'height' },
@@ -22,6 +22,9 @@ export const CHANGELOG = [
       { type: 'improve', ja: '大キャンドルのローテーション予測と API の値が食い違うとき、デイリータスクのページ上部に警告を出すようにしました（予測と API の両方を表示）。', en: 'Daily Quests now warns when the treasure-candle rotation prediction disagrees with the API, showing both values.', route: 'daily-quest' },
       { type: 'fix', ja: '「イベントとショップ」に聖なる星の日々2026（12月18日〜1月7日）を追加しました。礼包タブの件数が読み込み後も0のままだった表示も直しました。', en: 'Added Days of Feast 2026 (Dec 18–Jan 7) to Events & Shops, and fixed the packs tab count staying at 0 after loading.', route: 'event-shop' },
       { type: 'improve', ja: 'ゲーム内ショップ一覧の価格表とセットを skydata からその場で取得するようにしました（取得できないときは同梱スナップショットに自動で戻ります）。セットにも販売中／販売予定／常設／終了の印と、GMT+8 の開始・終了時刻を表示します。', en: 'The In-game Shop List now loads prices and packs live from skydata, falling back to the bundled snapshot when unreachable. Packs also show on-sale / coming-soon / permanent / ended badges with start and end times in GMT+8.', route: 'in-game-shop' },
+      { type: 'fix', ja: '身高ページの共有カード画像を元の解像度に戻しました。画像はページに埋め込まず、選んだテンプレートの分だけ読み込みます。プライバシー説明の第8章も、実際に行っていないバージョン確認・アクセス統計の記述を消し、「外部への通信なし」に直しました。', en: 'Restored the Height page share-card images to full resolution: they are no longer embedded in the page and load only for the template you select. Also corrected Chapter 8 of the privacy text, removing the version-check and analytics claims that no longer happen — the page makes no remote requests.', route: 'height' },
+      { type: 'improve', ja: '「イベントとショップ」と「ゲーム内ショップ一覧」は、開始・終了時刻（多くは日本時間17時）をまたぐと自動で状態が切り替わるようになりました。ページを開いたまま手動で更新しなくて大丈夫です。', en: 'Events & Shops and the In-game Shop List now flip on-sale / coming-soon status automatically when a start or end time passes, without a manual refresh.', route: 'event-shop' },
+      { type: 'improve', ja: 'skydata の画像配信ドメイン移行に追随し、商店価格スナップショットを 12月20日の上流で更新しました。図鑑に Sky 立体書（That Sky Shop 第17弾）を追加しました。', en: 'Followed the skydata image-domain migration, refreshed the shop-price snapshot from the Dec 20 upstream, and added the Sky Pop-up Book (That Sky Shop wave 17) to the catalog.', route: 'in-game-shop' },
     ],
   },
   {

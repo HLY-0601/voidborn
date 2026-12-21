@@ -10,7 +10,7 @@
 import { escapeHtml } from '../../js/i18n.js';
 
 const LANGS = ['zh', 'ja', 'en', 'zh-TW', 'ko'];
-const ICON_BASE = 'https://skyinfoweb.pages.dev';
+const ICON_BASE = 'https://skyinfo-image.pages.dev';
 let LANG = 'zh';
 
 async function importWithRetry(path, test) {
@@ -253,6 +253,14 @@ let PACKS = [];
 let META = { source: '', fetched: '--', raw: 0, total: 0 };
 let WINDOWS = null;
 let root = null;
+let flipTimer = null;
+let flipSig = null;
+function statusSignature() {
+  const codes = new Set();
+  ROWS.forEach((r) => { if (r.e) codes.add(r.e); });
+  PACKS.forEach((pk) => { if (pk.e) codes.add(pk.e); });
+  return [...codes].sort().map((c) => c + ':' + statusOf({ e: c })).join('|');
+}
 
 function t() { return STR[LANGS.includes(LANG) ? LANG : 'zh']; }
 function lg() { return LANGS.includes(LANG) ? LANG : 'zh'; }
@@ -863,6 +871,18 @@ async function loadLive(localRows) {
 
 export async function mount(container) {
   root = container;
+  // 跨活动窗口起点/终点（多为北京时间 16:00）自动翻在售/即将开始状态，不用手动刷新。
+  // 60 秒查一次状态签名，变了才重绘列表（paint 保留搜索框与筛选状态）。
+  flipSig = null;
+  if (flipTimer) clearInterval(flipTimer);
+  flipTimer = setInterval(() => {
+    if (!root || !root.querySelector('.igs-list')) return;
+    const sig = statusSignature();
+    if (flipSig === null) { flipSig = sig; return; }
+    if (sig === flipSig) return;
+    flipSig = sig;
+    paint();
+  }, 60000);
   try {
     const m = await import('../../js/i18n.js');
     LANG = m.CURRENT_LANG || (typeof m.getLang === 'function' ? m.getLang() : 'zh') || 'zh';
@@ -883,4 +903,4 @@ export async function mount(container) {
   loadLive(ROWS.slice());
 }
 
-export function unmount() { root = null; }
+export function unmount() { if (flipTimer) { clearInterval(flipTimer); flipTimer = null; } root = null; }

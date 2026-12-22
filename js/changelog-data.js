@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.22.1',
+    title: { ja: 'カレンダーのリアルタイム表示を修正', en: 'Calendar live-events fix' },
+    date: '2026-12-22',
+    items: [
+      { type: 'fix', ja: 'カレンダーの「まもなく終了／開始」表示が常に出なかった問題を直しました。上流（skyevent）の中国語名が未翻訳だったため、イベント名は自前の対応表で表示します。終了が近い／開始が近いイベントがあるときだけ出ます。', en: 'Fixed the calendar “ending soon / starting soon” section never appearing: the upstream (skyevent) Chinese labels are untranslated, so event names now come from our own mapping. It only shows when an event is near its end or start.', route: 'calendar' },
+    ],
+  },
+  {
     version: '2026.12.21.1',
     title: { ja: 'skydata との連携を強化', en: 'Stronger skydata integration' },
     date: '2026-12-21',

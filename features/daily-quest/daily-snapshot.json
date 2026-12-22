@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-21T09:32:31Z",
+  "fetched_at": "2026-12-22T08:43:22Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-21",
-      "quest_id": "",
-      "quest_cn": "在霞谷重温熊抱雪人的记忆"
-    },
-    {
-      "date": "2026-12-21",
-      "quest_id": "",
-      "quest_cn": "和朋友拥抱"
-    },
-    {
-      "date": "2026-12-21",
-      "quest_id": "",
-      "quest_cn": "在隐士山谷顶上捕捉四散的光"
-    },
-    {
-      "date": "2026-12-21",
-      "quest_id": "",
-      "quest_cn": "在隐士山谷欣赏一下彩虹"
-    },
     {
       "date": "2026-12-22",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2026-12-22",
       "quest_id": "",
       "quest_cn": "交一个新朋友"
+    },
+    {
+      "date": "2026-12-23",
+      "quest_id": "",
+      "quest_cn": "给一位朋友送礼"
+    },
+    {
+      "date": "2026-12-23",
+      "quest_id": "",
+      "quest_cn": "对玩家使用表情"
+    },
+    {
+      "date": "2026-12-23",
+      "quest_id": "",
+      "quest_cn": "收集 30 道烛光"
+    },
+    {
+      "date": "2026-12-23",
+      "quest_id": "",
+      "quest_cn": "在禁阁的知识库避难所捕捉四散的光"
     }
   ]
 }

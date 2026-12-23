@@ -10,23 +10,42 @@ import { encryptPack, decryptPack } from './cloud-crypto.js';
 
 const FILE_NAME = 'voidborn-sync-pack.json';
 let accessToken = null;
-let cloudSession = null; // {name,email,picture} 登录后填充，仅内存
+let accessTokenExpiresAt = 0;
+let cloudSession = null; // {name,email,picture} 登录后填充，仅内存，不落盘
 const LAST_SYNC_KEY = 'voidborn_cloud_last_sync_at';
-export function getCloudSession() { return cloudSession; }
+// 登录态判定：只有持有未过期 access token 才算已登录。
+// 头像/昵称/上次同步记录都不算登录凭证；新浏览器/刷新后一律未登录，
+// 必须点登录走 Google 账号选择。过期即清 token 与会话，回未登录态。
+function clearSession() { accessToken = null; accessTokenExpiresAt = 0; cloudSession = null; }
+function hasValidToken() {
+  if (accessToken && Date.now() < accessTokenExpiresAt) return true;
+  if (accessToken || cloudSession) clearSession();
+  return false;
+}
+export function getCloudSession() { return hasValidToken() ? cloudSession : null; }
 export function getLastSyncAt() { try { return Number(localStorage.getItem(LAST_SYNC_KEY)) || null; } catch { return null; } }
 function markSynced() { try { localStorage.setItem(LAST_SYNC_KEY, String(Date.now())); } catch {} }
 export function signOutCloud() {
   if (accessToken && window.google?.accounts?.oauth2) window.google.accounts.oauth2.revoke(accessToken, () => {});
-  accessToken = null; cloudSession = null;
+  clearSession();
+}
+async function fetchSession() {
+  cloudSession = { name: '', email: '', picture: '' };
+  try {
+    const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: driveHeaders() });
+    if (r.status === 401) { clearSession(); throw new Error('登录已过期，请重新登录'); }
+    if (r.ok) { const u = await r.json(); cloudSession = { name: u.name || '', email: u.email || '', picture: u.picture || '' }; }
+  } catch (e) { if (!hasValidToken()) throw e; }
+  return cloudSession;
 }
 export async function signInCloud() {
   await signIn();
-  try {
-    const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: driveHeaders() });
-    if (r.ok) { const u = await r.json(); cloudSession = { name: u.name || '', email: u.email || '', picture: u.picture || '' }; }
-  } catch {}
-  if (!cloudSession) cloudSession = { name: '', email: '', picture: '' };
-  return cloudSession;
+  return fetchSession();
+}
+// 上传/恢复前确保 token 有效；过期/无 token 时重新走登录并填充会话，
+// 保证个人页与数据引継ぎ页的登录态一致。
+async function ensureSignedIn() {
+  if (!hasValidToken()) { await signIn(); await fetchSession(); }
 }
 
 function snapshotAll() {
@@ -62,10 +81,15 @@ async function signIn() {
       callback: (resp) => {
         if (resp.error) return reject(new Error(resp.error));
         accessToken = resp.access_token;
+        // expires_in 单位秒；留 30 秒余量，过期即视为未登录（0 也是过期，不能当缺省）
+        const expSec = Number(resp.expires_in);
+        accessTokenExpiresAt = Date.now() + Math.max(0, (Number.isFinite(expSec) ? expSec : 3600) - 30) * 1000;
         resolve(accessToken);
       },
     });
-    client.requestAccessToken();
+    // 强制弹 Google 账号选择/登录页：默认 prompt='' 时，已授权且浏览器
+    // 已登录 Google 会静默发 token，用户看不到登录页就直接变已登录。
+    client.requestAccessToken({ prompt: 'select_account' });
   });
 }
 const driveHeaders = () => ({ Authorization: `Bearer ${accessToken}` });
@@ -74,12 +98,13 @@ async function findPackFile() {
   const r = await fetch(
     `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`,
     { headers: driveHeaders() });
+  if (r.status === 401) { clearSession(); throw new Error('登录已过期，请重新登录'); }
   if (!r.ok) throw new Error('drive list failed: ' + r.status);
   const j = await r.json();
   return j.files?.[0] || null;
 }
 async function cloudUpload(cipherPack) {
-  if (!accessToken) await signIn();
+  await ensureSignedIn();
   const existing = await findPackFile();
   const metadata = { name: FILE_NAME, ...(existing ? {} : { parents: ['appDataFolder'] }) };
   const boundary = 'voidborn-' + Math.random().toString(36).slice(2);
@@ -95,15 +120,17 @@ async function cloudUpload(cipherPack) {
     method: existing ? 'PATCH' : 'POST',
     headers: { ...driveHeaders(), 'Content-Type': `multipart/related; boundary=${boundary}` },
     body });
+  if (r.status === 401) { clearSession(); throw new Error('登录已过期，请重新登录'); }
   if (!r.ok) throw new Error('upload failed: ' + r.status);
 }
 async function cloudDownload() {
-  if (!accessToken) await signIn();
+  await ensureSignedIn();
   const existing = await findPackFile();
   if (!existing) throw new Error('云端还没有同步包');
   const r = await fetch(
     `https://www.googleapis.com/drive/v3/files/${existing.id}?alt=media`,
     { headers: driveHeaders() });
+  if (r.status === 401) { clearSession(); throw new Error('登录已过期，请重新登录'); }
   if (!r.ok) throw new Error('download failed: ' + r.status);
   return r.text();
 }

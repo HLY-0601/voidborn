@@ -12,11 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.23.1',
+    version: '2026.12.23.2',
     title: { ja: 'クラウド同期（Googleログイン・合言葉暗号化）を追加', en: 'Cloud sync (Google sign-in, passphrase encryption)' },
     date: '2026-12-23',
     items: [
-      { type: 'new', ja: 'データ引継ぎに「クラウド同期」を追加しました。記録は端末で合言葉暗号化してから、自分のGoogleドライブのアプリ専用フォルダへ保存します。暗号化パックの書き出し／読み込みはオフラインでも使えます。クラウド保存はサイト側のGoogle Client ID設定後に有効になります。', en: 'Added Cloud Sync to Data Transfer: records are passphrase-encrypted on-device and stored in your own Google Drive app folder. Encrypted pack export/import works offline; cloud storage activates once the site Google Client ID is configured.', route: 'data-transfer' },
+      { type: 'new', ja: 'データ引継ぎに「クラウド同期」を追加しました。記録は端末で合言葉暗号化してから、自分のGoogleドライブのアプリ専用フォルダへ保存します。暗号化パックの書き出し／読み込みはオフラインでも使えます。クラウド保存はGoogle Client ID設定済みで有効になりました（同意画面はテスト中のため、現在はテストユーザーのみログインできます。正式公開後に全員利用可能になります）。', en: 'Added Cloud Sync to Data Transfer: records are passphrase-encrypted on-device and stored in your own Google Drive app folder. Encrypted pack export/import works offline; cloud storage is now enabled with the site Google Client ID configured (consent screen is in testing, so only test users can sign in for now; everyone can use it after the app is published).', route: 'data-transfer' },
     ],
   },
   {

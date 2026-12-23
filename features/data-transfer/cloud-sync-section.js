@@ -96,7 +96,7 @@ export function cloudSyncHtml() {
   <p class="sec-label">云同步（Google 登录 · 合言葉加密）</p>
   <div class="card" id="dtCloudCard">
     <div class="hint">记录先在本机用合言葉加密，同步包存在你自己 Google 云盘的应用专属目录里，别人看不到内容。合言葉忘了无法恢复。</div>
-    ${configured ? '' : '<div class="hint" style="color:#c98a2d">云同步尚未开通：站点还没填 Google Client ID。下面加密包导出/导入可离线使用。</div>'}
+    ${configured ? '<div class="hint">同意屏幕目前为测试状态，仅测试用户可登录；应用正式发布后所有人可用。</div>' : '<div class="hint" style="color:#c98a2d">云同步尚未开通：站点还没填 Google Client ID。下面加密包导出/导入可离线使用。</div>'}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
       <input type="password" id="dtCloudPass" placeholder="同步合言葉" autocomplete="off"
         style="flex:1;min-width:160px;padding:10px;border-radius:8px">

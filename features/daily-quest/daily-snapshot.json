@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-22T08:43:22Z",
+  "fetched_at": "2026-12-23T08:39:17Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-22",
-      "quest_id": "",
-      "quest_cn": "向一位玩家挥手"
-    },
-    {
-      "date": "2026-12-22",
-      "quest_id": "",
-      "quest_cn": "在暮土找到彩虹蜡烛"
-    },
-    {
-      "date": "2026-12-22",
-      "quest_id": "",
-      "quest_cn": "在暮土重温瞌睡木匠的记忆"
-    },
-    {
-      "date": "2026-12-22",
-      "quest_id": "",
-      "quest_cn": "交一个新朋友"
-    },
     {
       "date": "2026-12-23",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2026-12-23",
       "quest_id": "",
       "quest_cn": "在禁阁的知识库避难所捕捉四散的光"
+    },
+    {
+      "date": "2026-12-24",
+      "quest_id": "",
+      "quest_cn": "呼唤5位不同玩家"
+    },
+    {
+      "date": "2026-12-24",
+      "quest_id": "",
+      "quest_cn": "在云野找到彩虹蜡烛"
+    },
+    {
+      "date": "2026-12-24",
+      "quest_id": "",
+      "quest_cn": "重温一位先灵的记忆"
+    },
+    {
+      "date": "2026-12-24",
+      "quest_id": "",
+      "quest_cn": "用烛光凝聚成一根蜡烛"
     }
   ]
 }

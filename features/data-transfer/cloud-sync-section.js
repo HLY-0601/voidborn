@@ -10,6 +10,24 @@ import { encryptPack, decryptPack } from './cloud-crypto.js';
 
 const FILE_NAME = 'voidborn-sync-pack.json';
 let accessToken = null;
+let cloudSession = null; // {name,email,picture} 登录后填充，仅内存
+const LAST_SYNC_KEY = 'voidborn_cloud_last_sync_at';
+export function getCloudSession() { return cloudSession; }
+export function getLastSyncAt() { try { return Number(localStorage.getItem(LAST_SYNC_KEY)) || null; } catch { return null; } }
+function markSynced() { try { localStorage.setItem(LAST_SYNC_KEY, String(Date.now())); } catch {} }
+export function signOutCloud() {
+  if (accessToken && window.google?.accounts?.oauth2) window.google.accounts.oauth2.revoke(accessToken, () => {});
+  accessToken = null; cloudSession = null;
+}
+export async function signInCloud() {
+  await signIn();
+  try {
+    const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: driveHeaders() });
+    if (r.ok) { const u = await r.json(); cloudSession = { name: u.name || '', email: u.email || '', picture: u.picture || '' }; }
+  } catch {}
+  if (!cloudSession) cloudSession = { name: '', email: '', picture: '' };
+  return cloudSession;
+}
 
 function snapshotAll() {
   const data = {};
@@ -40,7 +58,7 @@ async function signIn() {
   return new Promise((resolve, reject) => {
     const client = window.google.accounts.oauth2.initTokenClient({
       client_id: GOOGLE_CLIENT_ID,
-      scope: 'https://www.googleapis.com/auth/drive.appdata',
+      scope: 'openid email profile https://www.googleapis.com/auth/drive.appdata',
       callback: (resp) => {
         if (resp.error) return reject(new Error(resp.error));
         accessToken = resp.access_token;
@@ -142,14 +160,14 @@ export function wireCloudSync(root) {
     if (!needPass()) return;
     try { status('登录 Google 并上传中…');
       await cloudUpload(await encryptPack(snapshotAll(), pass()));
-      status('已上传密文包到你的云盘');
+      markSynced(); status('已上传密文包到你的云盘');
     } catch (e) { status('上传失败：' + e.message); }
   });
   q('dtCloudDown')?.addEventListener('click', async () => {
     if (!needPass()) return;
     try { status('登录 Google 并下载中…');
       const n = restoreAll(await decryptPack(await cloudDownload(), pass()));
-      status(`已从云端恢复 ${n} 项记录，刷新页面生效`);
+      markSynced(); status(`已从云端恢复 ${n} 项记录，刷新页面生效`);
     } catch (e) { status('恢复失败：' + e.message); }
   });
 }

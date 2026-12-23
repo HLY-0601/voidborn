@@ -29,7 +29,7 @@
    ・ナビゲーションは現行版キャッシュの index.html を返す
      （ルートは # 以降なのでページ自体は常に 1 枚）。
    ================================================================ */
-const CACHE_VERSION = 'v277';
+const CACHE_VERSION = 'v278';
 const CACHE_NAME = 'tai-hub-' + CACHE_VERSION;
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 

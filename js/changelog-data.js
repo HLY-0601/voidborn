@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.23.1',
+    title: { ja: 'クラウド同期（Googleログイン・合言葉暗号化）を追加', en: 'Cloud sync (Google sign-in, passphrase encryption)' },
+    date: '2026-12-23',
+    items: [
+      { type: 'new', ja: 'データ引継ぎに「クラウド同期」を追加しました。記録は端末で合言葉暗号化してから、自分のGoogleドライブのアプリ専用フォルダへ保存します。暗号化パックの書き出し／読み込みはオフラインでも使えます。クラウド保存はサイト側のGoogle Client ID設定後に有効になります。', en: 'Added Cloud Sync to Data Transfer: records are passphrase-encrypted on-device and stored in your own Google Drive app folder. Encrypted pack export/import works offline; cloud storage activates once the site Google Client ID is configured.', route: 'data-transfer' },
+    ],
+  },
+  {
     version: '2026.12.22.1',
     title: { ja: 'カレンダーのリアルタイム表示を修正', en: 'Calendar live-events fix' },
     date: '2026-12-22',

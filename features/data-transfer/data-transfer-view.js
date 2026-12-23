@@ -46,6 +46,7 @@ import { zhTr } from '../../js/i18n-zh.js';
 import { pfDisplayName } from '../../js/state.js';
 import { t } from './data/i18n-data-transfer.js';
 import * as S from './data-transfer-state.js';
+import { cloudSyncHtml, wireCloudSync } from './cloud-sync-section.js';
 
 function tt(ja, en) {
   if (CURRENT_LANG === 'en') return en !== undefined ? en : ja;
@@ -91,6 +92,7 @@ export function mount(container, sub) {
  container.innerHTML = renderShell();
  cacheEls();
  wireEvents();
+ wireCloudSync(container);
 
  S.refreshSiteSnapshots();
  renderExportSiteList();
@@ -211,6 +213,8 @@ function renderShell() {
  <div id="dtImportConfirmArea"></div>
  <div id="dtImportStatus" class="status-msg"></div>
  </div>
+
+ ${cloudSyncHtml()}
 
  <footer>
  <a href="#/tai-info">${escapeHtml(t('footer.infoLink'))}</a>

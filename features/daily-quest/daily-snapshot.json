@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-23T08:39:17Z",
+  "fetched_at": "2026-12-24T08:24:01Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-23",
-      "quest_id": "",
-      "quest_cn": "给一位朋友送礼"
-    },
-    {
-      "date": "2026-12-23",
-      "quest_id": "",
-      "quest_cn": "对玩家使用表情"
-    },
-    {
-      "date": "2026-12-23",
-      "quest_id": "",
-      "quest_cn": "收集 30 道烛光"
-    },
-    {
-      "date": "2026-12-23",
-      "quest_id": "",
-      "quest_cn": "在禁阁的知识库避难所捕捉四散的光"
-    },
     {
       "date": "2026-12-24",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2026-12-24",
       "quest_id": "",
       "quest_cn": "用烛光凝聚成一根蜡烛"
+    },
+    {
+      "date": "2026-12-25",
+      "quest_id": "",
+      "quest_cn": "抓住雨林之光"
+    },
+    {
+      "date": "2026-12-25",
+      "quest_id": "",
+      "quest_cn": "拯救一只被黑暗腐植困住的光鳐"
+    },
+    {
+      "date": "2026-12-25",
+      "quest_id": "",
+      "quest_cn": "收集 橙色光芒"
+    },
+    {
+      "date": "2026-12-25",
+      "quest_id": "",
+      "quest_cn": "在圣池边冥想"
     }
   ]
 }

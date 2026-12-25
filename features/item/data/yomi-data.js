@@ -925,6 +925,7 @@ export const ITEM_YOMI = {
   large_placeable_077: 'いしづくりきっちんきゃびねっと',
   large_placeable_078: 'いしづくりきゅーぶ（ふとい）',
   large_placeable_079: 'いしづくりきゅーぶ（ながい）',
+  large_placeable_141: 'いしづくりきゅーぶ（よこなが）',
   large_placeable_080: 'いしづくりしょくぶつすたんど',
   large_placeable_081: 'いしづくりしょくだい（だい）',
   large_placeable_082: 'こおりのすつーる',

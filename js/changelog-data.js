@@ -12,12 +12,13 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.25.2',
+    version: '2026.12.25.3',
     title: { ja: '工房12週目キューブ拆分・聖なる星の氷家具4件追加', en: 'Week-12 workshop cube split; 4 Days of Feast ice furniture added' },
     date: '2026-12-25',
     items: [
       { type: 'fix', ja: 'アイテム所持管理で、巣づくり工房の常設「石造りキューブ（太）」と12週目に並ぶキューブを別々のアイテムにしました。名前とアイコンは同じですがゲーム内では別アイテムです。12週目のほうは「石造りキューブ（横長）」（9キャンドル）として大きい設置アイテムに追加し、週替わり表もそちらを指すようにしました。これまでの所持記録は常設のほうに残しています。12週目のキューブを持っている人は、新しい「（横長）」にも所持を付けてください（tai-hub 2026-12-24 の修正と SkyGame-Data 1.5.14 に追随）。', en: 'Item Tracker: the permanent Stone Wide Cube and the cube sold in week 12 of the Nesting Workshop are now separate items. They share a name and icon but are different items in the game. The week-12 one is added to Large Placeables as “Stone Wide Cube (Horizontal)” (9 candles), and the rotation table now points to it. Existing records stay on the permanent one; if you have the week-12 cube, mark the new “(Horizontal)” item as owned too. (Following tai-hub’s 2026-12-24 fix and SkyGame-Data 1.5.14.)', route: 'item', sub: 'large_placeable' },
       { type: 'new', ja: '聖なる星の日々の氷家具4件（氷のシングルベッド24・氷のコンソールテーブル14・氷のキッチンオーブン21・氷のサイドソファー12キャンドル）を大きい設置アイテムに追加しました（tai-hub 追随、日本語名は仮訳）。', en: 'Added 4 Days of Feast ice furniture pieces to Large Placeables: Ice Single Bed (24), Ice Console Table (14), Ice Kitchen Oven (21) and Ice Side Sofa (12 candles), following tai-hub; Japanese names are provisional.', route: 'item', sub: 'large_placeable' },
+      { type: 'fix', ja: 'プランナーの巣立ちアップライトピアノの分類を Prop から Furniture に修正しました（SkyGame-Data 1.5.14 追随）。図鑑側は元々「配置可能な楽器」分類で変更ありません。', en: 'Planner: Fledgling Upright Piano type corrected from Prop to Furniture (SkyGame-Data 1.5.14). The catalog entry was already classed as a placeable instrument and is unchanged.', route: 'planner' },
     ],
   },
   {

@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.25.1',
+    title: { ja: '巣づくり工房12週目のキューブを別アイテムに', en: 'Week-12 Nesting Workshop cube is now a separate item' },
+    date: '2026-12-25',
+    items: [
+      { type: 'fix', ja: 'アイテム所持管理で、巣づくり工房の常設「石造りキューブ（太）」と12週目に並ぶキューブを別々のアイテムにしました。名前とアイコンは同じですがゲーム内では別アイテムです。12週目のほうは「石造りキューブ（横長）」（9キャンドル）として大きい設置アイテムに追加し、週替わり表もそちらを指すようにしました。これまでの所持記録は常設のほうに残しています。12週目のキューブを持っている人は、新しい「（横長）」にも所持を付けてください（tai-hub 2026-12-24 の修正と SkyGame-Data 1.5.14 に追随）。', en: 'Item Tracker: the permanent Stone Wide Cube and the cube sold in week 12 of the Nesting Workshop are now separate items. They share a name and icon but are different items in the game. The week-12 one is added to Large Placeables as “Stone Wide Cube (Horizontal)” (9 candles), and the rotation table now points to it. Existing records stay on the permanent one; if you have the week-12 cube, mark the new “(Horizontal)” item as owned too. (Following tai-hub’s 2026-12-24 fix and SkyGame-Data 1.5.14.)', route: 'item', sub: 'large_placeable' },
+    ],
+  },
+  {
     version: '2026.12.23.4',
     title: { ja: 'クラウド同期（Googleログイン・合言葉暗号化）を追加', en: 'Cloud sync (Google sign-in, passphrase encryption)' },
     date: '2026-12-23',

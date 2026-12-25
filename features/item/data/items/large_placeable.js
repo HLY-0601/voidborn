@@ -148,4 +148,8 @@ export const ITEMS = [
   { id: 'large_placeable_138', img: 'assets/collab/classic-music-set.png', nameEn: "Classic Music Set", name: 'クラシック音楽のセット', nameZh: '古典音乐套装', event: 'NetEase Cloud Musicコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'large_placeable_139', img: 'assets/collab/pizza-share.png', nameEn: "Pizza Hut Share Pizza", name: 'ピザハット　シェアピザ', nameZh: '必胜客分享披萨', event: 'ピザハットコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'large_placeable_140', img: 'assets/sky-icons/CharSkyKid_Prop_BlueSwing.png', nameEn: "Blue Swing", name: '青いブランコ', nameZh: '蓝色秋千', event: '' },
+  { id: 'large_placeable_142', img: 'assets/sky-icons/CharSkyKid_Prop_IceBedSingle.png', nameEn: "Ice Single Bed", name: '氷のシングルベッド', nameZh: '冰单人床', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false, type: '座る' }, // 2026-12 聖なる星の日々に追加（日本語名は仮訳、tai-hub 追随）
+  { id: 'large_placeable_143', img: 'assets/sky-icons/CharSkyKid_Prop_IceConsoleTable.png', nameEn: "Ice Console Table", name: '氷のコンソールテーブル', nameZh: '冰玄关桌', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false, type: '装飾' }, // 同上
+  { id: 'large_placeable_144', img: 'assets/sky-icons/CharSkyKid_Prop_IceKitchenOven.png', nameEn: "Ice Kitchen Oven", name: '氷のキッチンオーブン', nameZh: '冰厨房烤箱', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false, type: '装飾' }, // 同上
+  { id: 'large_placeable_145', img: 'assets/sky-icons/CharSkyKid_Prop_IceSofaSide.png', nameEn: "Ice Side Sofa", name: '氷のサイドソファー', nameZh: '冰侧边沙发', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false, type: '座る' }, // 同上
 ];

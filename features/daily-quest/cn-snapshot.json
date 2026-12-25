@@ -1,27 +1,27 @@
 {
-  "fetched_at": "2026-12-24T16:00:24.911Z",
+  "fetched_at": "2026-12-24T23:11:08.335Z",
   "source": "https://skydaily.nankki.com/v1/daily/tasks",
   "date": "2026-12-25",
   "task_list": [
     {
       "number": 1,
       "date": "2026-12-25",
-      "text": "向一位玩家鞠躬"
+      "text": "在蝴蝶平原的神坛旁冥想"
     },
     {
       "number": 2,
       "date": "2026-12-25",
-      "text": "点燃20根蜡烛"
+      "text": "向一位朋友招手"
     },
     {
       "number": 3,
       "date": "2026-12-25",
-      "text": "净化10株黑暗植物"
+      "text": "在荧光小菇旁回复能量"
     },
     {
       "number": 4,
       "date": "2026-12-25",
-      "text": "在水母上回复能量"
+      "text": "和陌生人一起坐在长凳上"
     }
   ]
 }

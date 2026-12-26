@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-25T08:40:11Z",
+  "fetched_at": "2026-12-26T08:15:27Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-25",
-      "quest_id": "",
-      "quest_cn": "抓住雨林之光"
-    },
-    {
-      "date": "2026-12-25",
-      "quest_id": "",
-      "quest_cn": "拯救一只被黑暗腐植困住的光鳐"
-    },
-    {
-      "date": "2026-12-25",
-      "quest_id": "",
-      "quest_cn": "收集 橙色光芒"
-    },
-    {
-      "date": "2026-12-25",
-      "quest_id": "",
-      "quest_cn": "在圣池边冥想"
-    },
     {
       "date": "2026-12-26",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2026-12-26",
       "quest_id": "",
       "quest_cn": "在霞谷找到彩虹蜡烛"
+    },
+    {
+      "date": "2026-12-27",
+      "quest_id": "",
+      "quest_cn": "在暗蟹沙原冥想"
+    },
+    {
+      "date": "2026-12-27",
+      "quest_id": "",
+      "quest_cn": "向一位玩家鞠躬"
+    },
+    {
+      "date": "2026-12-27",
+      "quest_id": "",
+      "quest_cn": "在暮土重温行礼舰长的记忆"
+    },
+    {
+      "date": "2026-12-27",
+      "quest_id": "",
+      "quest_cn": "抱起一只暗蟹"
     }
   ]
 }

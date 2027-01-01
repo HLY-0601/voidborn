@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-31T08:59:44Z",
+  "fetched_at": "2027-01-01T12:14:26Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-31",
-      "quest_id": "",
-      "quest_cn": "和朋友击掌"
-    },
-    {
-      "date": "2026-12-31",
-      "quest_id": "",
-      "quest_cn": "用烛光凝聚成一根蜡烛"
-    },
-    {
-      "date": "2026-12-31",
-      "quest_id": "",
-      "quest_cn": "在下层霞谷赛道捕捉漫游之光"
-    },
-    {
-      "date": "2026-12-31",
-      "quest_id": "",
-      "quest_cn": "在霞谷重温鞠躬季军的记忆"
-    },
     {
       "date": "2027-01-01",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2027-01-01",
       "quest_id": "",
       "quest_cn": "交一个新朋友"
+    },
+    {
+      "date": "2027-01-02",
+      "quest_id": "",
+      "quest_cn": "点亮 20 根蜡烛"
+    },
+    {
+      "date": "2027-01-02",
+      "quest_id": "",
+      "quest_cn": "收集 紫色光芒"
+    },
+    {
+      "date": "2027-01-02",
+      "quest_id": "",
+      "quest_cn": "在禁阁重温智慧长者的记忆"
+    },
+    {
+      "date": "2027-01-02",
+      "quest_id": "",
+      "quest_cn": "向一位玩家鞠躬"
     }
   ]
 }

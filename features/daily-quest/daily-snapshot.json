@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2027-01-01T12:14:26Z",
+  "fetched_at": "2027-01-02T08:17:25Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2027-01-01",
-      "quest_id": "",
-      "quest_cn": "呼唤5位不同玩家"
-    },
-    {
-      "date": "2027-01-01",
-      "quest_id": "",
-      "quest_cn": "对玩家使用表情"
-    },
-    {
-      "date": "2027-01-01",
-      "quest_id": "",
-      "quest_cn": "向一位玩家挥手"
-    },
-    {
-      "date": "2027-01-01",
-      "quest_id": "",
-      "quest_cn": "交一个新朋友"
-    },
     {
       "date": "2027-01-02",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2027-01-02",
       "quest_id": "",
       "quest_cn": "向一位玩家鞠躬"
+    },
+    {
+      "date": "2027-01-03",
+      "quest_id": "",
+      "quest_cn": "和朋友牵手"
+    },
+    {
+      "date": "2027-01-03",
+      "quest_id": "",
+      "quest_cn": "在浮石鸟巢周围捕捉四散的光"
+    },
+    {
+      "date": "2027-01-03",
+      "quest_id": "",
+      "quest_cn": "和活力导航员一起搭乘漂浮小船，环绕鸟巢航行"
+    },
+    {
+      "date": "2027-01-03",
+      "quest_id": "",
+      "quest_cn": "在浮石鸟巢旁冥想"
     }
   ]
 }
